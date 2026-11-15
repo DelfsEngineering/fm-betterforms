@@ -14,3 +14,8 @@ This page contains a summary of all the variables; subsequent pages in this sect
 |                              **\$$BF\_Cookie** | Object containing browser cookies  (Helper > v1.2)                                                                                                                       |
 |                                **\$$BF\_Form** | The formSchema of the current page when applicable. This data may not be present of reduced payload options are set for the current layout.                              |
 |                             **\$$BF\_Payload** | This var has the entire payload object, most of it is over written at the end or the scripts, so if you mutate it, there is a good chance your data will be overwritten. |
+
+During `onBeforeRegistration`, `$$BF_User` instead contains registration input
+before the new Helper login exists. For OAuth signup this includes `email`,
+`nameFirst`, and `nameLast`; it is not an authenticated user record. See
+[OAuth registration names](../../authentication/oauth.md#names-on-a-new-oauth-signup).

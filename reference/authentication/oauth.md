@@ -98,6 +98,62 @@ To stop that, return `model.createUser` set to `false` from `onBeforeRegistratio
 
 A disabled account sees "Invalid login." Klai Studio does not say which email was used.
 
+## Names on a New OAuth Signup
+
+Available in base code **3.5.125 and later**. Your FileMaker
+`onBeforeRegistration` hook receives these keys in `$$BF_User`:
+
+| Key | Value |
+| --- | --- |
+| `email` | The provider-confirmed email used for registration |
+| `nameFirst` | The trimmed given name, or an empty string |
+| `nameLast` | The trimmed family name, or an empty string |
+
+For example, read the first name with:
+
+```text
+JSONGetElement ( $$BF_User ; "nameFirst" )
+```
+
+Use these values in your hook to populate your application's Person/profile
+record. They are registration input: the Helper login has not been created yet,
+so this hook does not provide its new saved login ID. Link your application record
+to the saved Helper login through your application's existing login flow.
+
+Names are not stored on Helper `Users`; adding name columns there is unnecessary.
+After login, your frontend should read names from your application's Person/profile
+data. The BetterForms JWT and the Helper login are not the profile-name source.
+
+Google, Auth0, Okta, and Microsoft use `given_name` and `family_name` when supplied.
+If both are empty, base code splits the provider's full `name` at the first space.
+Missing or non-string claims become empty strings. Returning sign-ins do not call
+this registration hook or overwrite an existing Person's name.
+
+### Google profile data
+
+Google does not guarantee names in its ID token. When all name claims are empty,
+base code requests Google's UserInfo endpoint using the server-side callback access
+token and checks that the returned Google subject matches. This is Google's
+[documented profile retrieval flow](https://developers.google.com/identity/openid-connect/openid-connect#obtaininguserprofileinformation).
+No browser-side Google profile request is needed.
+
+Names can still be empty if Google withholds them, the access token is unavailable,
+or the profile request fails. Current base code allows signup in those cases.
+If your app requires a name, provide a profile-completion step or explicitly reject
+missing names in `onBeforeRegistration` with `model.createUser = false`.
+
+### Checking your implementation
+
+Test with a logged-out account that has neither a Helper login nor an application
+Person. Confirm one Person with the expected names, linked to the new verified
+Helper login. Signing in again with an existing account does not retest registration.
+
+If names remain blank, ask the backend maintainer to compare the provider profile
+with the exact `user.onBeforeRegistration` input and hook result before changing
+FileMaker scripts. Include the tenant, test timestamp and record IDs; never send
+an access token. `BF.getVersion()` identifies the browser bundle, not the running
+Node OAuth handler.
+
 ## Minimal Login Example
 
 Start the flow with a `path` action:

@@ -136,6 +136,15 @@ It is called for both registration paths (Klai Studio `3.5.x` and later for pass
 * email/password registration via `authRegister`
 * OAuth when the provider user does not already exist
 
+### OAuth registration names
+
+For a new OAuth user in base code 3.5.125 and later, read `email`, `nameFirst`, and
+`nameLast` from `$$BF_User` to populate your application's Person/profile record.
+These are registration inputs before the Helper login exists; names can be empty.
+See [Names on a New OAuth Signup](../authentication/oauth.md#names-on-a-new-oauth-signup)
+for provider mapping, Google profile retrieval, and testing. Returning sign-ins do
+not run this hook or refresh stored names.
+
 ### What To Return
 
 Set `model.createUser` in your FileMaker script result:
