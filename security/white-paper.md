@@ -13,7 +13,7 @@
 
 ## Browser (Client)
 
-TLS Certificates are automatically generated for \*.[fmbetterforms.com](https://app.fmbetterforms.com/) domains. Custom domains will also get a generated domain or subdomain certificate with Let's Encrypt, a free certificate service.
+TLS Certificates are automatically generated for `*.klai.app`, `*.clientportal.cloud`, and `*.bfm.app` domains. Custom domains will also get a generated domain or subdomain certificate with Let's Encrypt, a free certificate service.
 
 Authenticated and Un-Authenticated Pages - Klai allows web pages (form/layout) to be accessed with and without authentication. By default, Pages need authentication. This is indicated visually in the Klai editor.
 
@@ -25,7 +25,7 @@ It is important to be mindful of any local or session storage you may have enabl
 
 ## Web Servers
 
-BetterForms uses immutable server-less deployments for the web-facing servers. Once these servers are deployed they cannot be modified or logged into.
+Klai uses immutable server-less deployments for the web-facing servers. Once these servers are deployed they cannot be modified or logged into.
 
 Any web interface, regardless of technology, needs to access your system with some connection method. Traditional FM web publishing exposes all data tables (layouts) that the credentials have access to. (Traditional CWP exposes tables and all records, the PHP web server code must apply its own business logic.)
 
@@ -53,7 +53,7 @@ All Klai interactions to FMS are performed via scripts. This give great control 
 
 Even knowing the password does not actually grant the user data, but allows them to run the hook script at most. It is important that at the top of scripts that need to restrict data the user id is verified for authorization.
 
-You can add additional restrictions to the BetterForms account credential by the following:
+You can add additional restrictions to the Klai account credential by the following:
 
 * Only grant the account access to the Klai hook scripts and any scripts they reach.
 * Since all access is via a script and NOT direct access to your tables, your scripts can check for additional authentication (user is logged in, user allowed to fetch data etc) in the hook scripts.
@@ -72,7 +72,7 @@ Klai comes with a helper file that contains a user table with a securely based c
 
 Incoming traffic from the Klai server only enters the Helper File. The helper file acts as a credential firewall and adds a degree of isolation between the legacy file.
 
-#### Techniques for increasing security (Proposed - Edit needed)
+#### Techniques for increasing security
 
 * Use perform script on server between proper file and legacy file.
 * Re-login when calling legacy file plug scripts.
