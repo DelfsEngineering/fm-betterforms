@@ -13,7 +13,7 @@
 
 ## Browser (Client)
 
-TLS Certificates are automatically generated for `*.klai.app`, `*.clientportal.cloud`, and `*.bfm.app` domains. Custom domains will also get a generated domain or subdomain certificate with Let's Encrypt, a free certificate service.
+TLS Certificates are automatically generated for `*.klai.app` and `*.clientportal.cloud` domains. Custom domains will also get a generated domain or subdomain certificate with Let's Encrypt, a free certificate service.
 
 Authenticated and Un-Authenticated Pages - Klai allows web pages (form/layout) to be accessed with and without authentication. By default, Pages need authentication. This is indicated visually in the Klai editor.
 
